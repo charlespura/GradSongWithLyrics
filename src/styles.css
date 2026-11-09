@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-card: var(--bg-card);
+  --color-header: var(--bg-header);
+  --color-lyrics: var(--bg-lyrics);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-line: var(--border-light);
+  --color-mid: var(--border-mid);
+  --color-gold: var(--accent-gold);
+  --color-accent: var(--accent-tan);
+}
+
+:root {
+  color-scheme: light;
+  --bg-primary: #f9f5ef;
+  --bg-secondary: #fff4e8;
+  --bg-card: #ffffffdd;
+  --bg-header: #f7ede1;
+  --bg-lyrics: #fefaf5;
+  --text-primary: #2d2a24;
+  --text-secondary: #5e4b34;
+  --text-muted: #9b7a5c;
+  --border-light: #f7e3cf;
+  --border-mid: #e7cfb5;
+  --accent-gold: #d4af7a;
+  --accent-tan: #c27e3a;
+}
+
+html.dark-theme {
+  color-scheme: dark;
+  --bg-primary: #1a1612;
+  --bg-secondary: #2a241e;
+  --bg-card: #2d2420dd;
+  --bg-header: #3a3228;
+  --bg-lyrics: #1f1b17;
+  --text-primary: #f5f1e8;
+  --text-secondary: #d4cfc5;
+  --text-muted: #a89a8f;
+  --border-light: #4a3f36;
+  --border-mid: #5a4f46;
+  --accent-gold: #dab894;
+  --accent-tan: #e5b896;
+}
+
+@layer base {
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 1rem;
+    background: linear-gradient(145deg, var(--bg-primary), var(--bg-secondary));
+    color: var(--text-primary);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--accent-tan);
+    outline-offset: 3px;
+  }
+  @media print {
+    body {
+      background: white;
+      color: black;
+    }
+  }
+}

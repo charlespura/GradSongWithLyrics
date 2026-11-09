@@ -1,30 +1,50 @@
+﻿# Bestlink College Grad Song With Lyrics
 
+React + TypeScript + Vite + Tailwind CSS, with graduation videos, lyrics, saved light/dark themes, and Firebase star counters.
 
-# GradSongWithLyrics
+## Local development
 
-<img width="800" height="500" alt="Screenshot 2026-04-22 at 11 15 55 PM" src="https://github.com/user-attachments/assets/1c108a47-1679-49b7-be4b-fa4385342c39" />
-<img width="800" height="500" alt="Screenshot 2026-04-22 at 11 16 28 PM" src="https://github.com/user-attachments/assets/26e1bdcb-f035-4515-8a01-88077cc7f160" />
+Use Node.js 24. Run:
 
-## Firebase Stars (Firestore)
+```sh
+npm ci
+```
 
-This project uses Firestore for a per-song star counter.
+Copy `.env.example` to `.env` and fill in your Firebase web configuration. In PowerShell use `Copy-Item .env.example .env`.
 
-- New collection added: `starCounters`
-- Existing collections are not deleted: `reservations`, `socialLinks`, `studentLogs`
-- Each star click increments `starCounters/{songId}` and logs to `studentLogs`
+```sh
+npm run dev
+```
 
-### Local setup
+Open the URL printed by Vite. If PowerShell blocks npm.ps1, use `npm.cmd` instead of `npm`. Source index.html now needs Vite; opening it directly or serving the source folder through Apache will not compile React/TypeScript.
 
-1. Fill in `.env` (or copy `.env.example` → `.env`)
-2. Generate `firebase-config.json`:
+```sh
+npm run build
+npm run preview
+npm run lint
+npm run format
+```
 
-`node scripts/generate-firebase-config.mjs`
+The build checks TypeScript and writes the production site to `dist/`. Serve that folder with Apache or another static host. Relative asset URLs support deployment in a subfolder.
 
-Note: `firebase-config.json` is intentionally not committed (it contains your Firebase web config).
+## Content and styling
 
-### GitHub Pages setup (Secrets)
+- Edit songs and media URLs in `src/songs.ts`.
+- Edit lyrics in `lyrics/<song-id>.txt`; only include content you have permission to display.
+- The local video stays in `video/LiwanagsaDilim.mp4`.
+- Components use Tailwind utilities; theme colors are in `src/styles.css`.
+- `public/` is generated before development/build. Edit the original lyrics/media folders, then restart Vite or rebuild.
+- The old `assets/` files are retained for reference and no longer loaded.
 
-Add these GitHub repo secrets (Settings → Secrets and variables → Actions):
+## Firebase
+
+The preparation script generates `public/firebase-config.json` from `.env` or environment variables. With missing configuration, songs and lyrics work while stars are disabled.
+
+Clicks update `starCounters/{songId}` transactionally and log to `studentLogs`. Other collections are unchanged. Logging failures do not undo a saved star. Firestore security rules control database access. Firebase web configuration is delivered to browsers; never use service-account credentials here.
+
+## GitHub Pages
+
+Keep these existing Actions secrets:
 
 - `FIREBASE_API_KEY`
 - `FIREBASE_AUTH_DOMAIN`
@@ -34,15 +54,4 @@ Add these GitHub repo secrets (Settings → Secrets and variables → Actions):
 - `FIREBASE_APP_ID`
 - `FIREBASE_MEASUREMENT_ID` (optional)
 
-
-Static page for Bestlink College of the Philippines graduation songs with embedded YouTube videos and a lyrics section.
-
-## Run
-
-Open `index.html` in a browser, or serve the folder with Apache (XAMPP).
-
-If you use XAMPP, make sure this project is inside your `htdocs` and then visit the folder in your browser.
-
-## Add lyrics
-
-Edit/add files inside `lyrics/` (see `lyrics/README.md`).
+Set the Pages source to **GitHub Actions**. Pushing to `main` or manually running the workflow installs locked dependencies, builds, and deploys `dist/`.
